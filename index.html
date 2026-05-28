@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☀️ Літній Квест — 6 клас</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #87CEEB;
+  --sunny: #FFD93D;
+  --grass: #6BCB77;
+  --coral: #FF6B6B;
+  --peach: #FFB347;
+  --lavender: #C5A3FF;
+  --mint: #4ECDC4;
+  --white: #FFFDF5;
+  --dark: #2D3561;
+  --card: rgba(255,255,255,0.85);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0FF 30%, #E8F5E9 60%, #FFFDF5 100%);
+  min-height: 100vh;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ===== CLOUDS ===== */
+.cloud {
+  position: fixed;
+  background: white;
+  border-radius: 50px;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+}
+.cloud::before, .cloud::after {
+  content:''; position:absolute; background:white; border-radius:50%;
+}
+.c1 { width:120px; height:40px; top:8%; left:-130px; animation: cloudMove 25s linear infinite; }
+.c1::before { width:60px; height:60px; top:-30px; left:15px; }
+.c1::after { width:40px; height:40px; top:-20px; left:50px; }
+.c2 { width:180px; height:55px; top:18%; left:-200px; animation: cloudMove 35s linear infinite 8s; opacity:0.5; }
+.c2::before { width:80px; height:80px; top:-45px; left:20px; }
+.c2::after { width:55px; height:55px; top:-30px; left:80px; }
+.c3 { width:90px; height:30px; top:5%; left:-100px; animation: cloudMove 20s linear infinite 15s; opacity:0.4; }
+.c3::before { width:45px; height:45px; top:-25px; left:10px; }
+@keyframes cloudMove { from{left:-250px} to{left:110vw} }
+
+/* ===== SUN ===== */
+.sun-fixed {
+  position: fixed; top: 20px; right: 30px;
+  width: 70px; height: 70px; z-index: 1;
+  font-size: 3.5rem; animation: sunSpin 20s linear infinite;
+  pointer-events: none;
+}
+@keyframes sunSpin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+  position: relative; z-index: 2;
+}
+.hero-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  color: var(--dark);
+  text-shadow: 3px 3px 0 var(--sunny), 6px 6px 0 rgba(255,107,107,0.3);
+  line-height: 1.1;
+  animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hero-emoji { font-size: clamp(3rem, 8vw, 6rem); animation: bounce 2s ease infinite; display:block; margin-bottom:0.5rem; }
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: 600;
+  color: #4a6fa5;
+  margin: 1rem 0 2rem;
+  animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.hero-badges {
+  display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;
+  animation: popIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.badge {
+  background: white;
+  border-radius: 50px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.scroll-down {
+  position: absolute; bottom: 2.5rem;
+  font-size: 0.85rem; font-weight: 700;
+  color: #4a6fa5; letter-spacing: 0.05em;
+  animation: bounce 1.5s ease infinite;
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  max-width: 860px; margin: 0 auto;
+  padding: 4rem 1.5rem;
+  position: relative; z-index: 2;
+}
+.section-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 0.5rem;
+}
+.section-emoji { font-size: 2rem; }
+.section-lead {
+  font-size: 1rem; line-height: 1.7;
+  color: #4a6fa5;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== PSYCHO CARD ===== */
+.psycho-card {
+  background: linear-gradient(135deg, #E8D5FF, #C5A3FF33);
+  border: 2px solid var(--lavender);
+  border-radius: 20px;
+  padding: 1.5rem 1.8rem;
+  margin: 1.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.psycho-card::before {
+  content: '🧠'; font-size: 4rem;
+  position: absolute; right: 1rem; top: 0.5rem; opacity: 0.15;
+}
+.psycho-card .who {
+  font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.15em; color: #7c3aed;
+  text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.psycho-card p {
+  font-size: 0.95rem; line-height: 1.7; color: #4a3580; font-weight: 600;
+}
+
+/* ===== WHITE CARD ===== */
+.white-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  margin-bottom: 1rem;
+}
+
+/* ===== ACTIVITY GRID ===== */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem; margin: 1.5rem 0;
+}
+.act-card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.act-card:hover { transform: translateY(-6px) scale(1.03); }
+.act-card.selected { border-color: var(--grass); background: #f0fff4; }
+.act-card .act-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+.act-card .act-name { font-size: 0.85rem; font-weight: 800; color: var(--dark); }
+.act-card .act-desc { font-size: 0.75rem; color: #7a8ba0; margin-top: 0.3rem; line-height: 1.4; }
+.act-card .check { display:none; position:absolute; top:8px; right:8px; font-size:1.2rem; }
+.act-card.selected .check { display:block; }
+
+/* ===== DRAG BUCKET ===== */
+.bucket-game {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem; margin-top: 1.5rem;
+}
+@media(max-width:560px){ .bucket-game{ grid-template-columns:1fr; } }
+.bucket-source {
+  background: white; border-radius: 20px;
+  padding: 1.2rem; box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+.bucket-source h3 { font-size: 0.85rem; font-weight: 800; color: #4a6fa5; margin-bottom: 0.8rem; letter-spacing:0.05em; }
+.drag-item {
+  background: linear-gradient(135deg, #FFF3CD, #FFE8A1);
+  border: 2px solid var(--sunny);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.4rem 0;
+  cursor: grab;
+  font-size: 0.85rem; font-weight: 700;
+  user-select: none; transition: all 0.2s;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.drag-item:hover { transform: scale(1.03); }
+.drag-item.dragging { opacity: 0.4; cursor: grabbing; }
+.bucket-drop {
+  background: white; border-radius: 20px;
+  padding: 1.2rem; box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+  min-height: 200px;
+}
+.bucket-drop.drag-over { background: #f0fff4; border: 2px dashed var(--grass); }
+.bucket-drop h3 { font-size: 0.85rem; font-weight: 800; margin-bottom: 0.8rem; }
+.bucket-drop .drop-zone { min-height: 120px; }
+.bucket-check-btn {
+  background: var(--grass); color: white; border: none;
+  border-radius: 50px; padding: 0.7rem 1.8rem;
+  font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 800;
+  cursor: pointer; transition: all 0.2s; margin-top: 1rem;
+  box-shadow: 0 4px 12px rgba(107,203,119,0.4);
+}
+.bucket-check-btn:hover { transform: scale(1.05); }
+.bucket-result { font-size: 0.9rem; margin-top: 0.8rem; font-weight: 700; display:none; }
+.bucket-result.show { display:block; }
+
+/* ===== MY SUMMER PLAN ===== */
+.plan-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem; margin: 1rem 0;
+}
+@media(max-width:560px){ .plan-grid{ grid-template-columns:1fr 1fr; } }
+.plan-month {
+  background: white; border-radius: 16px; padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+  text-align: center;
+}
+.plan-month h3 { font-size: 0.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+.plan-month.june h3 { color: var(--coral); }
+.plan-month.july h3 { color: var(--grass); }
+.plan-month.august h3 { color: var(--mint); }
+.plan-input {
+  width: 100%; background: #f5f7fa;
+  border: 2px solid #e2e8f0; border-radius: 10px;
+  padding: 0.5rem; font-family:'Nunito',sans-serif;
+  font-size: 0.8rem; color: var(--dark); outline:none;
+  transition: border-color 0.2s; margin-bottom: 0.4rem;
+  resize: none;
+}
+.plan-input:focus { border-color: var(--sunny); }
+.plan-btn {
+  background: linear-gradient(135deg, var(--sunny), var(--peach));
+  color: var(--dark); border: none; border-radius: 50px;
+  padding: 0.65rem 1.5rem; font-family:'Nunito',sans-serif;
+  font-size: 0.9rem; font-weight: 800; cursor: pointer;
+  transition: all 0.2s; box-shadow: 0 4px 12px rgba(255,217,61,0.4);
+  display:block; margin: 0.5rem auto 0;
+}
+.plan-btn:hover { transform: scale(1.05); }
+.plan-poster {
+  background: white; border-radius: 20px;
+  padding: 2rem; text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  display:none; border: 3px solid var(--sunny);
+  margin-top: 1.5rem;
+}
+.plan-poster.show { display:block; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
+.plan-poster h2 { font-family:'Baloo 2',cursive; font-size:1.5rem; color:var(--dark); margin-bottom:1rem; }
+.plan-month-block { margin: 0.5rem 0; padding: 0.8rem 1rem; border-radius:12px; text-align:left; }
+.plan-month-block.june-bg { background:#fff5f5; border-left: 4px solid var(--coral); }
+.plan-month-block.july-bg { background:#f0fff4; border-left: 4px solid var(--grass); }
+.plan-month-block.august-bg { background:#f0fffe; border-left: 4px solid var(--mint); }
+.plan-month-block strong { font-size:0.8rem; display:block; margin-bottom:0.3rem; }
+.plan-month-block p { font-size:0.88rem; line-height:1.6; }
+
+/* ===== QUIZ ===== */
+.quiz-wrap { background: white; border-radius: 24px; padding: 2rem; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+.quiz-q { font-size: 1.1rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--dark); }
+.quiz-opts { display:flex; flex-direction:column; gap:0.6rem; }
+.q-opt {
+  background: #f5f7fa; border: 2px solid #e2e8f0;
+  border-radius: 14px; padding: 0.85rem 1.2rem;
+  font-family:'Nunito',sans-serif; font-size:0.95rem; font-weight:700;
+  cursor:pointer; transition: all 0.2s; text-align:left; color:var(--dark);
+}
+.q-opt:hover { border-color: var(--sunny); background:#fffde7; }
+.q-opt.correct { border-color: var(--grass); background:#f0fff4; color:#276749; }
+.q-opt.wrong { border-color: var(--coral); background:#fff5f5; color:#c0392b; }
+.q-opt:disabled { cursor:not-allowed; }
+.quiz-fb { font-size:0.9rem; font-weight:700; padding:0.8rem 1rem; border-radius:12px; margin-top:0.8rem; display:none; line-height:1.6; }
+.quiz-fb.show { display:block; }
+.quiz-fb.ok { background:#f0fff4; color:#276749; }
+.quiz-fb.no { background:#fff5f5; color:#c0392b; }
+.quiz-prog { font-size:0.75rem; font-weight:800; color:#9aacbc; letter-spacing:0.1em; margin-bottom:1rem; }
+.quiz-next-btn {
+  background: var(--mint); color:white; border:none; border-radius:50px;
+  padding:0.65rem 1.8rem; font-family:'Nunito',sans-serif; font-size:0.9rem;
+  font-weight:800; cursor:pointer; margin-top:0.8rem; display:none;
+  transition:all 0.2s; box-shadow:0 4px 12px rgba(78,205,196,0.4);
+}
+.quiz-next-btn:hover { transform:scale(1.05); }
+.quiz-next-btn.show { display:inline-block; }
+.quiz-score {
+  font-family:'Baloo 2',cursive; font-size:1.8rem; color:var(--coral);
+  text-align:center; margin-top:1.5rem; display:none;
+}
+
+/* ===== STICKER COLLECTION ===== */
+.stickers-row {
+  display:flex; flex-wrap:wrap; gap:0.6rem; margin: 1.5rem 0;
+}
+.sticker {
+  font-size: 2rem; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34,1.56,0.64,1);
+  filter: grayscale(1) opacity(0.3);
+  position: relative;
+}
+.sticker.earned { filter:none; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.sticker:hover { transform: scale(1.2); }
+
+/* ===== MEMORY MATCH ===== */
+.memory-grid {
+  display:grid; grid-template-columns: repeat(4,1fr); gap:0.8rem;
+  max-width:400px; margin:1.5rem auto;
+}
+.mem-card {
+  aspect-ratio:1; background: linear-gradient(135deg, #4ECDC4, #44A8A0);
+  border-radius:16px; font-size:1.8rem; display:flex;
+  align-items:center; justify-content:center; cursor:pointer;
+  transition: all 0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  user-select:none;
+}
+.mem-card:hover { transform:scale(1.05); }
+.mem-card.flipped { background:white; border:3px solid var(--mint); }
+.mem-card.matched { background:#f0fff4; border:3px solid var(--grass); cursor:default; }
+.mem-card .front { display:none; }
+.mem-card.flipped .front, .mem-card.matched .front { display:block; }
+.mem-card .back { color:white; font-size:1.2rem; }
+.mem-card.flipped .back, .mem-card.matched .back { display:none; }
+.mem-status { text-align:center; font-weight:800; font-size:0.9rem; color:#4a6fa5; margin-bottom:0.5rem; }
+.mem-restart {
+  display:block; margin:1rem auto 0;
+  background:#f0f4f8; border:none; border-radius:50px;
+  padding:0.6rem 1.5rem; font-family:'Nunito',sans-serif;
+  font-size:0.85rem; font-weight:800; cursor:pointer; transition:all 0.2s;
+  color:var(--dark);
+}
+.mem-restart:hover { background: var(--mint); color:white; }
+
+/* ===== DIVIDER ===== */
+.wave-divider { width:100%; overflow:hidden; line-height:0; margin:2rem 0; }
+.wave-divider svg { display:block; }
+
+/* ===== FINISH ===== */
+.finish {
+  background: linear-gradient(135deg, #FFD93D22, #6BCB7722, #C5A3FF22);
+  border-radius:30px; padding:3rem 2rem; text-align:center;
+  margin:2rem 1.5rem 4rem; box-shadow:0 16px 40px rgba(0,0,0,0.08);
+  position:relative; overflow:hidden; z-index:2;
+}
+.finish h2 { font-family:'Baloo 2',cursive; font-size:2rem; color:var(--dark); margin:0.5rem 0; }
+.finish p { font-size:1rem; color:#4a6fa5; line-height:1.7; max-width:500px; margin:0 auto 1.5rem; }
+.star-row { font-size:2rem; margin:0.5rem 0; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes popIn {
+  0%{ opacity:0; transform:scale(0.5); }
+  100%{ opacity:1; transform:scale(1); }
+}
+@keyframes bounce {
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-10px); }
+}
+.reveal { opacity:0; transform:translateY(30px); transition:all 0.6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ===== COLOR BARS ===== */
+.color-bar {
+  height: 6px; border-radius: 3px; margin:1rem 0;
+  background: linear-gradient(90deg, var(--sunny), var(--coral), var(--lavender), var(--mint), var(--grass));
+}
+</style>
+</head>
+<body>
+
+<div class="sun-fixed">☀️</div>
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🏖️</span>
+  <h1 class="hero-title">ЛІТНІЙ КВЕСТ<br>6 клас</h1>
+  <p class="hero-sub">Як провести літо так, щоб було весело І корисно!</p>
+  <div class="hero-badges">
+    <div class="badge">⏱ 45 хвилин</div>
+    <div class="badge">🎮 Ігри та завдання</div>
+    <div class="badge">🏆 Збирай стікери</div>
+    <div class="badge">🧠 Секрети психолога</div>
+  </div>
+  <div class="scroll-down">
+    <span>починаємо!</span>
+    <span>👇</span>
+  </div>
+</div>
+
+<!-- СТІКЕРИ-НАГОРОДИ -->
+<div class="section reveal">
+  <div class="white-card" style="text-align:center">
+    <div class="section-title">🏅 Твоя колекція стікерів</div>
+    <p style="font-size:0.85rem;color:#7a8ba0;margin:0.5rem 0 1rem">Виконуй завдання — заробляй стікери! Завершиш урок — отримаєш всі п'ять.</p>
+    <div class="stickers-row" id="stickerRow" style="justify-content:center">
+      <span class="sticker" id="s1" title="За активності">⭐</span>
+      <span class="sticker" id="s2" title="За гру-сортування">🌟</span>
+      <span class="sticker" id="s3" title="За мій план">🗓️</span>
+      <span class="sticker" id="s4" title="За вікторину">🧠</span>
+      <span class="sticker" id="s5" title="За гру-память">🎯</span>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКЦІЯ 1: ЩО ТАКЕ КОРИСНЕ ЛІТО -->
+<div class="section reveal">
+  <div class="color-bar"></div>
+  <div class="section-title">🌈 Частина 1: Що таке <em>корисне</em> літо?</div>
+  <p class="section-lead">Корисне літо — це не значить нудне! Це коли ти і відпочиваєш, і чогось навчаєшся, і ростеш. Секрет у балансі!</p>
+
+  <div class="psycho-card">
+    <div class="who">🧠 Слово психолога</div>
+    <p>Знаєш, що таке "щасливе літо"? Психологи дослідили: діти, які влітку мають хоч трохи плану (а не просто дивляться відео весь день), почуваються ЩАСЛИВІШИМИ. Бо коли ми чогось досягаємо — навіть маленького — мозок виробляє гормон радості. Це не магія — це наука! 🔬</p>
+  </div>
+
+  <p style="font-size:0.95rem;font-weight:700;margin-bottom:0.8rem;color:var(--dark)">👆 Натисни на активності, які хочеш спробувати цього літа!</p>
+  <div class="act-grid" id="actGrid">
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🚴</span>
+      <div class="act-name">Велосипед</div>
+      <div class="act-desc">Прогулянки та пригоди</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">📚</span>
+      <div class="act-name">Читання</div>
+      <div class="act-desc">Книги й комікси</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🎨</span>
+      <div class="act-name">Малювання</div>
+      <div class="act-desc">Творчість та арт</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🌱</span>
+      <div class="act-name">Сад/город</div>
+      <div class="act-desc">Вирощуй рослини</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🏊</span>
+      <div class="act-name">Плавання</div>
+      <div class="act-desc">Вода і спорт</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">💻</span>
+      <div class="act-name">Програмування</div>
+      <div class="act-desc">Ігри та код</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🎵</span>
+      <div class="act-name">Музика</div>
+      <div class="act-desc">Пісні та інструменти</div>
+      <span class="check">✅</span>
+    </div>
+    <div class="act-card" onclick="toggleAct(this)">
+      <span class="act-icon">🤝</span>
+      <div class="act-name">Допомога</div>
+      <div class="act-desc">Волонтерство</div>
+      <span class="check">✅</span>
+    </div>
+  </div>
+  <button class="plan-btn" onclick="earnSticker('s1','⭐')">Готово! Зберегти вибір →</button>
+  <div id="actFb" style="display:none;margin-top:1rem;font-weight:800;color:var(--grass);font-size:0.95rem"></div>
+</div>
+
+<!-- СЕКЦІЯ 2: ГРА СОРТУВАННЯ -->
+<div class="section reveal">
+  <div class="color-bar" style="background:linear-gradient(90deg,#6BCB77,#4ECDC4,#87CEEB)"></div>
+  <div class="section-title">🎮 Гра: Розклади по кошиках!</div>
+  <p class="section-lead">Перетягни кожну справу до потрібного кошика: "Корисне для мене" або "Краще обмежити". Будь уважний!</p>
+
+  <div class="psycho-card" style="background:linear-gradient(135deg,#d4edda,#c3f1e2)">
+    <div class="who" style="color:#276749">🧠 Секрет психолога</div>
+    <p style="color:#1a4731">Наш мозок любить відпочинок, але є різниця: активний відпочинок (гуляти, малювати, читати) відновлює сили. А пасивний перегляд відео 5 годин поспіль — ні. Після 2+ годин екрану увага різко падає. Але 30 хвилин відео — нормально! Головне — не зависати.</p>
+  </div>
+
+  <div class="bucket-game">
+    <div class="bucket-source">
+      <h3>📦 СПРАВИ ДЛЯ СОРТУВАННЯ</h3>
+      <div id="sourceZone">
+        <div class="drag-item" draggable="true" data-good="true">🚴 Прогулянка на велосипеді</div>
+        <div class="drag-item" draggable="true" data-good="false">📱 5 годин TikTok без зупинки</div>
+        <div class="drag-item" draggable="true" data-good="true">📖 Читати 20 хвилин перед сном</div>
+        <div class="drag-item" draggable="true" data-good="false">🌙 Сидіти до 2 ночі в телефоні</div>
+        <div class="drag-item" draggable="true" data-good="true">🌳 Грати з друзями на вулиці</div>
+        <div class="drag-item" draggable="true" data-good="false">🍟 Їсти лише чипси весь день</div>
+        <div class="drag-item" draggable="true" data-good="true">🎨 Намалювати картину</div>
+        <div class="drag-item" draggable="true" data-good="true">🏊 Сходити на басейн</div>
+      </div>
+    </div>
+    <div>
+      <div class="bucket-drop" id="goodBucket">
+        <h3 style="color:var(--grass)">✅ Корисне для мене</h3>
+        <div class="drop-zone" id="goodZone"></div>
+      </div>
+      <div class="bucket-drop" id="badBucket" style="margin-top:1rem">
+        <h3 style="color:var(--coral)">⚠️ Краще обмежити</h3>
+        <div class="drop-zone" id="badZone"></div>
+      </div>
+    </div>
+  </div>
+  <button class="bucket-check-btn" onclick="checkBuckets()">🔍 Перевірити!</button>
+  <div class="bucket-result" id="bucketResult"></div>
+</div>
+
+<!-- СЕКЦІЯ 3: МІЙ ПЛАН -->
+<div class="section reveal">
+  <div class="color-bar" style="background:linear-gradient(90deg,#FFD93D,#FF6B6B,#C5A3FF)"></div>
+  <div class="section-title">📅 Мій літній план</div>
+  <p class="section-lead">Запиши по 2 справи на кожен місяць — одне весело-відпочинкове, одне корисне-навчальне!</p>
+
+  <div class="psycho-card" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+    <div class="who" style="color:#e65100">🧠 Психолог радить</div>
+    <p style="color:#6d4c41">Записаний план у 3 рази частіше виконується, ніж той, що тільки в голові! Не потрібно планувати кожну хвилину. Достатньо знати 2-3 мрії на місяць — і рухатись до них. Це як мати карту скарбів! 🗺️</p>
+  </div>
+
+  <div class="plan-grid">
+    <div class="plan-month june white-card">
+      <h3>☀️ ЧЕРВЕНЬ</h3>
+      <textarea class="plan-input" id="j1" rows="2" placeholder="Весела справа..."></textarea>
+      <textarea class="plan-input" id="j2" rows="2" placeholder="Корисна справа..."></textarea>
+    </div>
+    <div class="plan-month july white-card">
+      <h3>🌊 ЛИПЕНЬ</h3>
+      <textarea class="plan-input" id="l1" rows="2" placeholder="Весела справа..."></textarea>
+      <textarea class="plan-input" id="l2" rows="2" placeholder="Корисна справа..."></textarea>
+    </div>
+    <div class="plan-month august white-card">
+      <h3>🍉 СЕРПЕНЬ</h3>
+      <textarea class="plan-input" id="a1" rows="2" placeholder="Весела справа..."></textarea>
+      <textarea class="plan-input" id="a2" rows="2" placeholder="Корисна справа..."></textarea>
+    </div>
+  </div>
+  <button class="plan-btn" onclick="buildPlan()">🎉 Створити мій план-плакат!</button>
+
+  <div class="plan-poster" id="planPoster">
+    <div style="font-size:2rem;margin-bottom:0.5rem">🌞🏖️🍉</div>
+    <h2>Мій Літній План</h2>
+    <div id="planContent"></div>
+    <p style="font-size:0.8rem;color:#9aacbc;margin-top:1rem">Збережи скріншот — і вперед до мрій! 📸</p>
+  </div>
+</div>
+
+<!-- СЕКЦІЯ 4: ВІКТОРИНА -->
+<div class="section reveal">
+  <div class="color-bar" style="background:linear-gradient(90deg,#C5A3FF,#87CEEB,#FFD93D)"></div>
+  <div class="section-title">🧩 Вікторина: Чи знаєш ти секрети літа?</div>
+  <p class="section-lead">6 запитань про здоровий відпочинок, мозок і корисні звички. Готовий? Поїхали!</p>
+
+  <div class="quiz-wrap">
+    <div class="quiz-prog" id="qProg">Питання 1 з 6</div>
+    <div class="quiz-q" id="qQ"></div>
+    <div class="quiz-opts" id="qOpts"></div>
+    <div class="quiz-fb" id="qFb"></div>
+    <button class="quiz-next-btn" id="qNext" onclick="nextQ()">Далі ➡️</button>
+    <div class="quiz-score" id="qScore"></div>
+  </div>
+</div>
+
+<!-- СЕКЦІЯ 5: ГРА-ПАМ'ЯТЬ -->
+<div class="section reveal">
+  <div class="color-bar" style="background:linear-gradient(90deg,#4ECDC4,#6BCB77,#FFD93D)"></div>
+  <div class="section-title">🧠 Гра: Знайди пари!</div>
+  <p class="section-lead">Знайди пари літніх активностей — переверни картки й запам'ятай, де що лежить!</p>
+
+  <div class="white-card">
+    <div class="mem-status" id="memStatus">Знайдено пар: 0 з 6</div>
+    <div class="memory-grid" id="memGrid"></div>
+    <button class="mem-restart" onclick="initMemory()">🔄 Нова гра</button>
+  </div>
+</div>
+
+<!-- ФІНАЛ -->
+<div class="finish reveal">
+  <div style="font-size:3rem;animation:bounce 1.5s ease infinite">🎉</div>
+  <h2>Ти — чемпіон літнього планування!</h2>
+  <div class="star-row">⭐🌟🗓️🧠🎯</div>
+  <p>Ти пройшов весь квест, вибрав активності, розсортував справи, склав свій план і виграв у вікторині та грі-пам'яті. Тепер у тебе є все, щоб зробити це літо найкращим!</p>
+
+  <div class="psycho-card" style="text-align:left;max-width:500px;margin:1.5rem auto 0">
+    <div class="who">🧠 Останній секрет психолога</div>
+    <p>Пам'ятай: найкраще літо — це те, де є місце і для відпочинку, і для зростання, і для дружби. Не треба виконувати все ідеально. Головне — починати! Навіть маленький крок щодня — це вже перемога. Вдалого літа, герою! 🌞</p>
+  </div>
+</div>
+
+<script>
+// REVEAL
+const reveals = document.querySelectorAll('.reveal');
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:0.1}).observe && reveals.forEach(r => new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('visible')), {threshold:0.1}).observe(r));
+
+// STICKER
+function earnSticker(id, emoji) {
+  const el = document.getElementById(id);
+  if(el) el.classList.add('earned');
+}
+
+// ACT TOGGLE
+let actCount = 0;
+function toggleAct(el) {
+  el.classList.toggle('selected');
+  actCount = document.querySelectorAll('.act-card.selected').length;
+}
+document.querySelector('[onclick="earnSticker(\'s1\',\'⭐\')"]').onclick = function(){
+  const sel = document.querySelectorAll('.act-card.selected').length;
+  if(sel === 0) { alert('Спочатку вибери хоча б одну активність!'); return; }
+  earnSticker('s1','⭐');
+  const fb = document.getElementById('actFb');
+  fb.textContent = `🎉 Чудово! Ти вибрав ${sel} активностей на літо!`;
+  fb.style.display = 'block';
+};
+
+// DRAG & DROP
+let dragEl = null;
+document.addEventListener('dragstart', e => {
+  if(e.target.classList.contains('drag-item')) {
+    dragEl = e.target; e.target.classList.add('dragging');
+  }
+});
+document.addEventListener('dragend', e => {
+  if(e.target.classList.contains('drag-item')) e.target.classList.remove('dragging');
+});
+['goodZone','badZone'].forEach(id => {
+  const zone = document.getElementById(id);
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.parentElement.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.parentElement.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.parentElement.classList.remove('drag-over');
+    if(dragEl) { zone.appendChild(dragEl); dragEl = null; }
+  });
+});
+
+function checkBuckets() {
+  const good = [...document.getElementById('goodZone').children];
+  const bad = [...document.getElementById('badZone').children];
+  let correct = 0, total = good.length + bad.length;
+  if(total === 0) { alert('Перетягни хоча б кілька справ!'); return; }
+  good.forEach(el => { if(el.dataset.good === 'true') correct++; });
+  bad.forEach(el => { if(el.dataset.good === 'false') correct++; });
+  const res = document.getElementById('bucketResult');
+  res.classList.add('show');
+  if(correct === 8) {
+    res.style.color = '#276749';
+    res.textContent = '🏆 Ідеально! Всі 8 правильно! Ти чудово розрізняєш корисне і шкідливе!';
+    earnSticker('s2','🌟');
+  } else {
+    res.style.color = '#4a6fa5';
+    res.textContent = `✅ ${correct} з ${total} правильно! Підказка: все, що рухає тіло або розвиває уяву — корисне. Все, що без міри — шкідливе.`;
+    if(correct >= 5) earnSticker('s2','🌟');
+  }
+}
+
+// PLAN
+function buildPlan() {
+  const j1 = document.getElementById('j1').value.trim();
+  const j2 = document.getElementById('j2').value.trim();
+  const l1 = document.getElementById('l1').value.trim();
+  const l2 = document.getElementById('l2').value.trim();
+  const a1 = document.getElementById('a1').value.trim();
+  const a2 = document.getElementById('a2').value.trim();
+  if(!j1 && !j2 && !l1 && !l2 && !a1 && !a2) { alert('Заповни хоча б один рядок!'); return; }
+  let html = '';
+  if(j1||j2) html += `<div class="plan-month-block june-bg"><strong>☀️ Червень</strong><p>${j1 ? '😄 '+j1 : ''}${j1&&j2?'<br>':''}${j2 ? '📚 '+j2 : ''}</p></div>`;
+  if(l1||l2) html += `<div class="plan-month-block july-bg"><strong>🌊 Липень</strong><p>${l1 ? '😄 '+l1 : ''}${l1&&l2?'<br>':''}${l2 ? '📚 '+l2 : ''}</p></div>`;
+  if(a1||a2) html += `<div class="plan-month-block august-bg"><strong>🍉 Серпень</strong><p>${a1 ? '😄 '+a1 : ''}${a1&&a2?'<br>':''}${a2 ? '📚 '+a2 : ''}</p></div>`;
+  document.getElementById('planContent').innerHTML = html;
+  document.getElementById('planPoster').classList.add('show');
+  earnSticker('s3','🗓️');
+}
+
+// QUIZ
+const qs = [
+  { q:'Скільки годин сну потрібно дитині 11-12 років щоночі?', opts:['5-6 годин','7-8 годин','9-11 годин','12-14 годин'], ans:2, exp:'✅ Правильно! Дітям 11-12 років потрібно 9-11 годин сну. Під час сну мозок "зберігає" все, що ти навчився за день!' },
+  { q:'Що станеться, якщо дивитись відео 8 годин поспіль?', opts:['Стане розумнішим','Втомляться очі та знизиться увага','Нічого не станеться','Стане сильнішим'], ans:1, exp:'✅ Вірно! Після 2+ годин екрану увага різко падає, очі втомлюються, а голова болить. Краще робити перерви кожні 30-40 хвилин.' },
+  { q:'Яка активність НАЙкраще знімає стрес?', opts:['Лежати й дивитись стелю','Фізична активність на свіжому повітрі','Їсти солодке','Дивитись страшні фільми'], ans:1, exp:'✅ Так! Рух на вулиці — найкращий антистрес. Під час руху виробляються гормони радості — ендорфіни!' },
+  { q:'Що таке "цифровий детокс"?', opts:['Новий смартфон','Пауза від гаджетів','Онлайн-гра','Заряджання телефону'], ans:1, exp:'✅ Правильно! Цифровий детокс — це коли навмисно відкладаєш телефон і відпочиваєш від екранів. Навіть 1-2 години без гаджетів допомагають мозку відновитись.' },
+  { q:'Скільки книг можна прочитати за літо, якщо читати 20 хвилин на день?', opts:['Лише 1','2-3 книги','5-6 книг','Жодної, це нудно'], ans:2, exp:'✅ Вірно! 20 хвилин на день — це приблизно книга кожні 2-3 тижні. За 3 місяці — 4-6 книг! Зовсім небагато часу, а результат великий.' },
+  { q:'Що означає "баланс" у відпочинку?', opts:['Все тільки корисне','Все тільки розваги','Поєднання відпочинку і розвитку','Лежати і нічого не робити'], ans:2, exp:'✅ Саме так! Баланс — це коли є місце і для веселощів, і для корисного. Ні лише ігри, ні лише уроки — а і те, і те!' }
+];
+let qi=0, qs_score=0, qa=false;
+function loadQ() {
+  const q = qs[qi];
+  document.getElementById('qProg').textContent = `Питання ${qi+1} з ${qs.length}`;
+  document.getElementById('qQ').textContent = q.q;
+  const opts = document.getElementById('qOpts'); opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='q-opt'; b.textContent=o;
+    b.onclick=()=>ansQ(i);
+    opts.appendChild(b);
+  });
+  document.getElementById('qFb').className='quiz-fb';
+  document.getElementById('qNext').className='quiz-next-btn';
+  qa=false;
+}
+function ansQ(i) {
+  if(qa) return; qa=true;
+  const q=qs[qi];
+  document.querySelectorAll('.q-opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('qFb');
+  if(i===q.ans){ document.querySelectorAll('.q-opt')[i].classList.add('correct'); fb.className='quiz-fb ok show'; qs_score++; }
+  else { document.querySelectorAll('.q-opt')[i].classList.add('wrong'); document.querySelectorAll('.q-opt')[q.ans].classList.add('correct'); fb.className='quiz-fb no show'; }
+  fb.textContent = q.exp;
+  document.getElementById('qNext').className='quiz-next-btn show';
+}
+function nextQ(){
+  qi++;
+  if(qi<qs.length){ loadQ(); return; }
+  document.getElementById('qQ').textContent='';
+  document.getElementById('qOpts').innerHTML='';
+  document.getElementById('qFb').className='quiz-fb';
+  document.getElementById('qNext').className='quiz-next-btn';
+  document.getElementById('qProg').textContent='✅ Вікторину завершено!';
+  const sc=document.getElementById('qScore'); sc.style.display='block';
+  const msgs=['Спробуй ще раз! 💪','Непогано! Ти дізнався щось нове! 📚','Добре! Ти уважний! 🌱','Чудово! Ти знавець літа! 🌟','Бездоганно! Ти справжній експерт! 🏆'];
+  const t=Math.min(Math.floor(qs_score/(qs.length/msgs.length)),msgs.length-1);
+  sc.textContent=`Твій результат: ${qs_score} з ${qs.length} — ${msgs[t]}`;
+  earnSticker('s4','🧠');
+}
+loadQ();
+
+// MEMORY GAME
+const memEmojis = ['🚴','📚','🎨','🌊','🏕️','🎵'];
+let flipped=[], matched=0, memCards=[];
+function initMemory(){
+  matched=0; flipped=[]; memCards=[];
+  document.getElementById('memStatus').textContent='Знайдено пар: 0 з 6';
+  const pairs=[...memEmojis,...memEmojis].sort(()=>Math.random()-0.5);
+  const grid=document.getElementById('memGrid'); grid.innerHTML='';
+  pairs.forEach((em,i)=>{
+    const card=document.createElement('div');
+    card.className='mem-card'; card.dataset.val=em; card.dataset.idx=i;
+    card.innerHTML=`<span class="back">?</span><span class="front">${em}</span>`;
+    card.onclick=()=>flipCard(card);
+    grid.appendChild(card);
+    memCards.push(card);
+  });
+}
+function flipCard(card){
+  if(card.classList.contains('flipped')||card.classList.contains('matched')||flipped.length===2) return;
+  card.classList.add('flipped'); flipped.push(card);
+  if(flipped.length===2){
+    if(flipped[0].dataset.val===flipped[1].dataset.val){
+      setTimeout(()=>{
+        flipped.forEach(c=>c.classList.add('matched'));
+        flipped=[]; matched++;
+        document.getElementById('memStatus').textContent=`Знайдено пар: ${matched} з 6`;
+        if(matched===6){ earnSticker('s5','🎯'); setTimeout(()=>document.getElementById('memStatus').textContent='🏆 Всі пари знайдені! Ти геній!',300); }
+      },400);
+    } else {
+      setTimeout(()=>{ flipped.forEach(c=>c.classList.remove('flipped')); flipped=[]; },900);
+    }
+  }
+}
+initMemory();
+</script>
+</body>
+</html>
